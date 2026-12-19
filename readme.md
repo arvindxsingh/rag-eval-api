@@ -2,11 +2,21 @@
 
 A production-style Retrieval-Augmented Generation (RAG) API built with **FastAPI**, **ChromaDB**, **Google Gemini**, and **Langfuse**.
 
+## Observability & Performance
+Every request is traced end-to-end in Langfuse, breaking down vector retrieval latency, LLM generation latency, token usage, and estimated cost per query:
+
+![Langfuse Trace Breakdown](langfuse-trace.png)
+
+- **Total Latency:** ~0.80s (`chromadb-retrieve`: 0.15s | `gemini-generate`: 0.65s)
+- **Token Usage:** ~150 tokens per query
+- **Estimated Cost:** ~$0.000085 per request (~11,760 queries per $1)
+- **Evaluation:** 4/4 test cases scoring **1.0 Faithfulness** via automated LLM-as-a-Judge (`eval.py`)
+
 ## Features
-- **Semantic Search** over company handbook documents (`notes.txt`) using ChromaDB
+- **Semantic Search** over company handbook documents (`notes.txt`) using ChromaDB (`n_results=3`)
 - **Hot-Reload Endpoint** (`POST /reload`) to re-index updated documents without restarting the server
 - **Grounded Generation** using `gemini-3.5-flash-lite` with strict anti-hallucination prompting
-- **Full Observability** via Langfuse (latency breakdown, retrieval vs. LLM timing, token usage, estimated cost)
+- **Full Observability** via Langfuse (latency, token usage, and cost tracking)
 - **Automated Evaluation** (`eval.py`) using LLM-as-a-Judge to score faithfulness
 
 ## Quick Start
